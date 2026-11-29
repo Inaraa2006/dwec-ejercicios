@@ -306,6 +306,7 @@ function crearBaraja() {
 		numeros.forEach(function (numero) {
 			const carta = document.createElement("img");
 			carta.src = RUTA_BARAJA + numero + "-" + palo + ".png";
+			carta.id = "carta_" + numero + "-" + palo;
 			carta.alt = numero + " de " + NOMBRE_PALO[palo];
 			carta.className = "carta";
 
