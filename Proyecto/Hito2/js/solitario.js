@@ -359,6 +359,8 @@ function cargarTapeteInicial(mazo) {
 	mazo.forEach(function (carta, i) {
 		carta.style.top = (i * paso) + "px";
 		carta.style.left = (i * paso) + "px";
+		carta.style.margin = "";
+		carta.style.transform = "";
 		tapeteInicial.appendChild(carta);
 	});
 	setContador(contInicial, mazo.length);
