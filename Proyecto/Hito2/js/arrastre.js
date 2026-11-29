@@ -230,7 +230,7 @@ function alSoltar(evento) {
 
 /** Mueve una carta, ya validada, del tapete de origen al de destino. */
 function moverCarta(carta, tapeteOrigen, tapeteDestino) {
-	/*** !!!!!!!!!!!!!!!!!!! CODIGO !!!!!!!!!!!!!!!!!!!! ***/
+	/***CODIGO HECHO***/
 	// Paso 1. DATOS. La carta es la última del mazo de origen:
 	//   - sacarla de ese array        → mazoDe(tapeteOrigen).pop()
 	//   - meterla en el del destino   → mazoDe(tapeteDestino).push(carta)
@@ -245,15 +245,16 @@ function moverCarta(carta, tapeteOrigen, tapeteDestino) {
 	carta.style.left = "50%";
 	carta.style.margin = "0";
 	carta.style.transform = "translate(-50%, -50%)";
-	
 	// Paso 4. CONTADORES (funciones de solitario.js):
 	//   - decContador del contador del origen   (contadorDe(tapeteOrigen))
 	//   - incContador del contador del destino
 	//   - incContador de contMovimientos
-	//
+	decContador(contadorDe(tapeteOrigen));
+	incContador(contadorDe(tapeteDestino));
+	incContador(contMovimientos);
 	// Paso 5. La carta que ha quedado arriba en el origen ahora se puede
 	//   coger: llamar a actualizarArrastrables().
-	//
+	actualizarArrastrables();
 	// Comprueben después de cada jugada: contador = mazoDe(...).length =
 	// número de cartas que se ven en el tapete.
 }
