@@ -124,11 +124,13 @@ function actualizarArrastrables() {
 //   carta.addEventListener("dragstart", alEmpezarArrastre);
 //   carta.addEventListener("dragend", alTerminarArrastre);
 
+let cartaArrastrada = null;  // para la mejora opcional de resaltado
 /** dragstart: empieza el arrastre de una carta. */
 function alEmpezarArrastre(evento) {
 	/***CODIGO HECHO***/
 	// ⚽ PELOTAS: empezarArrastre. Es igual: guardar en dataTransfer el
 	// id de la carta y añadirle la clase "arrastrando".
+	cartaArrastrada = evento.target;
 	evento.dataTransfer.setData("text/plain", evento.target.id);
 	evento.target.classList.add("arrastrando");
 }
@@ -138,6 +140,7 @@ function alTerminarArrastre(evento) {
 	/***CODIGO HECHO***/
 	// ⚽ PELOTAS: terminarArrastre. Quitar la clase "arrastrando".
 	evento.target.classList.remove("arrastrando");
+	cartaArrastrada = null;	// para la mejora opcional de resaltado
 }
 
 
@@ -168,7 +171,19 @@ function alEntrar(evento) {
 	// ⚽ PELOTAS: entrar. preventDefault() y añadir la clase "resaltado"
 	// al tapete. Recuerden: el tapete es evento.currentTarget.
 	evento.preventDefault();
-	evento.currentTarget.classList.add("resaltado");
+	const tapete = evento.currentTarget;
+	tapete.classList.add("resaltado");
+
+	if (cartaArrastrada) {
+		const esValido = esMovimientoValido(
+			cartaArrastrada, 
+			cartaArrastrada.parentElement, 
+			tapete
+		);
+		tapete.classList.toggle("valido", esValido);
+		tapete.classList.toggle("invalido", !esValido);
+	}
+	//evento.currentTarget.classList.add("resaltado");
 }
 
 /** dragover: la carta está encima del tapete. */
@@ -189,7 +204,7 @@ function alSalir(evento) {
 	if (evento.currentTarget.contains(evento.relatedTarget)) {
 		return;
 	}
-	evento.currentTarget.classList.remove("resaltado");
+	evento.currentTarget.classList.remove("resaltado", "valido", "invalido");
 }
 
 /** drop: se suelta la carta sobre el tapete. */
@@ -200,7 +215,7 @@ function alSoltar(evento) {
 	//      quitarle la clase "resaltado".
 	evento.preventDefault();
 	const tapeteDestino = evento.currentTarget;
-	tapeteDestino.classList.remove("resaltado");
+	tapeteDestino.classList.remove("resaltado", "valido", "invalido");
 	//   2. Recuperar la carta con el id de dataTransfer y getElementById.
 	//      Si es null, salir.
 	const idCarta = evento.dataTransfer.getData("text/plain");
