@@ -32,6 +32,7 @@
  * actual de la variable: vaciarMesa() hace mazoInicial = [] y crea un
  * array nuevo en cada partida.
  */
+
 function mazoDe(tapete) {
 	switch (tapete.id) {
 		case "inicial": return mazoInicial;
