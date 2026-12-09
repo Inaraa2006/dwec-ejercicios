@@ -1,5 +1,9 @@
 'use strict';
-
+/*P1 · Referencia: asignar un array u objeto copia la referencia en memoria; mutar uno afecta al otro y === da true.
+P2 · toSorted() sin comparador: ordena como texto (UTF-16), no por valor numérico.
+P3 · Closure: cada llamada crea un entorno propio con estado independiente.
+P4 · {} sin return: un bloque con llaves en función flecha exige return explícito o devuelve undefined.
+P5 · Copia superficial (spread): duplica solo el nivel exterior; los objetos internos siguen compartiendo referencia.*/
 // --- BLOQUE A: Predice la salida y dime en una línea el concepto clave ---
 
 // 1.
