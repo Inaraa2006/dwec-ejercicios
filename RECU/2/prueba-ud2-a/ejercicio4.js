@@ -77,21 +77,45 @@ function opcionSuma() {
 }
 
 // ----- a) ESCRIBE AQUÍ sumarDigitos(numero) -------------------------------
-
-function sumarDigitos(numero){
-  let numero = Number(prompt("Introduce un número para sumar sus dígitos: "));
+/**
+ * Suma los dígitos de un entero positivo sin convertirlo a texto.
+ *
+ * @param {number} numero - Entero positivo.
+ * @returns {number} Suma de sus dígitos.
+ */
+function sumarDigitos(numero) {
+  let actual = Math.trunc(numero);
   let suma = 0;
-  for ( let i = 1; i <= numero; i++) {
-    suma += i;
+
+  while (actual > 0) {
+    suma += actual % 10;
+    actual = Math.trunc(actual / 10);
   }
-  console.log("La suma de los dígitos del número es: ");
+
+  return suma;
 }
+
 
 // ----- b) ESCRIBE AQUÍ opcionDigitos() ------------------------------------
+/**
+ * Opción 3. Muestra cuántos dígitos tiene un entero positivo, su suma y si es par o impar.
+ * @returns {void}
+ */
+function opcionDigitos() {
+  const numero = pedirNumero('Introduce un entero positivo:', 1, Infinity);
+  if (numero === null) {
+    console.log('Operación cancelada.');
+    return;
+  }
 
-function opcionDigitos(){
-  
+  const entero = Math.trunc(numero);
+  const cantidadDigitos = String(entero).length;
+  const suma = sumarDigitos(entero);
+  const paridad = suma % 2 === 0 ? 'par' : 'impar';
+
+  console.log(`${entero}: ${cantidadDigitos} dígito(s); suman ${suma} (${paridad}).`);
 }
+
 
 // =====================================================================
 // 3. MENÚ PRINCIPAL
@@ -112,9 +136,6 @@ do {
       break;
     case 2:
       opcionSuma();
-      break;
-    case 3:
-      opcionDigitos();
       break;
     case 0:
     case null:

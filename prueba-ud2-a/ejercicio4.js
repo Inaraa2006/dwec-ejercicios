@@ -78,11 +78,20 @@ function opcionSuma() {
 
 // ----- a) ESCRIBE AQUÍ sumarDigitos(numero) -------------------------------
 
-
+function sumarDigitos(numero){
+  let numero = Number(prompt("Introduce un número para sumar sus dígitos: "));
+  let suma = 0;
+  for ( let i = 1; i <= numero; i++) {
+    suma += i;
+  }
+  console.log("La suma de los dígitos del número es: ");
+}
 
 // ----- b) ESCRIBE AQUÍ opcionDigitos() ------------------------------------
 
-
+function opcionDigitos(){
+  
+}
 
 // =====================================================================
 // 3. MENÚ PRINCIPAL
@@ -103,6 +112,9 @@ do {
       break;
     case 2:
       opcionSuma();
+      break;
+    case 3:
+      opcionDigitos();
       break;
     case 0:
     case null:
