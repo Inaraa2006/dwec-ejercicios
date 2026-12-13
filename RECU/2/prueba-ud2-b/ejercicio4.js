@@ -2,7 +2,7 @@
    Prueba UD2 · Versión B · Ejercicio 4 · Amplía el código
    Mini consola con menú
    ---------------------------------------------------------------------
-   Nombre y apellidos: ______________________________________________
+   Nombre y apellidos: Inara Mendoza Acosta
 
    El programa ya funciona con las opciones 1 y 2. Tu tarea:
      a) Escribe la función contarPasosCollatz(numero) con JSDoc.
@@ -77,11 +77,55 @@ function opcionSuma() {
 }
 
 // ----- a) ESCRIBE AQUÍ contarPasosCollatz(numero) -------------------------
+/**
+ * Cuenta cuántos pasos tarda un entero positivo en llegar a 1 según Collatz.
+ *
+ * @param {number} numero - Entero positivo inicial.
+ * @returns {number} Número de pasos hasta llegar a 1.
+ */
+function contarPasosCollatz(numero) {
+  let actual = Math.trunc(numero);
+  let pasos = 0;
 
+  while (actual > 1) {
+    if (actual % 2 === 0) {
+      actual = actual / 2;
+    } else {
+      actual = actual * 3 + 1;
+    }
+    pasos += 1;
+  }
+
+  return pasos;
+}
 
 
 // ----- b) ESCRIBE AQUÍ opcionCollatz() ------------------------------------
+/**
+ * Opción 3. Pide un entero positivo, calcula los pasos de Collatz y clasifica la secuencia.
+ * @returns {void}
+ */
+function opcionCollatz() {
+  const numero = pedirNumero('Introduce un entero positivo:', 1, Infinity);
+  if (numero === null) {
+    console.log('Operación cancelada.');
+    return;
+  }
 
+  const entero = Math.trunc(numero);
+  const pasos = contarPasosCollatz(entero);
+
+  let tipoSecuencia;
+  if (pasos < 10) {
+    tipoSecuencia = 'secuencia corta';
+  } else if (pasos < 50) {
+    tipoSecuencia = 'secuencia media';
+  } else {
+    tipoSecuencia = 'secuencia larga';
+  }
+
+  console.log(`${entero} llega a 1 en ${pasos} pasos (${tipoSecuencia}).`);
+}
 
 
 // =====================================================================
@@ -112,3 +156,22 @@ do {
       console.log('Opción no disponible.');
   }
 } while (opcion !== 0 && opcion !== null);
+
+/*ejercicio4.js es una mini consola con menú (do…while + switch) que ya tiene dos opciones funcionando y una función 
+de apoyo pedirNumero(mensaje, min, max), que devuelve un número válido o null si el usuario cancela. No modifiques 
+pedirNumero ni las opciones 1 y 2. Añade la opción 3, «Secuencia de Collatz»: 
+a) 
+b) 
+c) 
+Escribe la función contarPasosCollatz(numero), que recibe un entero positivo y devuelve cuántos pasos hacen 
+falta para llegar a 1 aplicando esta regla en un bucle while: si el número es par se divide entre 2; si es impar 
+se multiplica por 3 y se suma 1 (patrón contador). Documéntala. Ejemplo: contarPasosCollatz(6) → 8 (6 → 3 
+→ 10 → 5 → 16 → 8 → 4 → 2 → 1). Si el número ya es 1, devuelve 0. 
+Escribe la función opcionCollatz(): pide un entero positivo con pedirNumero (si devuelve null, muestra 
+«Operación cancelada.» y vuelve al menú), calcula los pasos con contarPasosCollatz y muestra en una sola 
+línea cuántos pasos son y de qué tipo es la secuencia (if…else if): corta (menos de 10 pasos), media (de 10 a 
+49) o larga (50 o más). Ejemplo: 6 llega a 1 en 8 pasos (secuencia corta). 
+Conecta la opción al menú: añade la línea 3. Secuencia de Collatz al texto del menú y el case 3 correspondiente 
+en el switch, sin romper el funcionamiento de las demás opciones ni de «0. Salir». 
+Comprobación: 1 → 0 pasos, corta · 6 → 8 pasos, corta · 7 → 16 pasos, media · 27 → 111 pasos, larga · Cancelar → 
+«Operación cancelada.» y vuelve el menú.*/

@@ -2,7 +2,7 @@
    Prueba UD2 · Versión A · Ejercicio 4 · Amplía el código
    Mini consola con menú
    ---------------------------------------------------------------------
-   Nombre y apellidos: ______________________________________________
+   Nombre y apellidos: Inara Mendoza Acosta
 
    El programa ya funciona con las opciones 1 y 2. Tu tarea:
      a) Escribe la función sumarDigitos(numero) con JSDoc.
@@ -145,3 +145,21 @@ do {
       console.log('Opción no disponible.');
   }
 } while (opcion !== 0 && opcion !== null);
+
+/*ejercicio4.js es una mini consola con menú (do…while + switch) que ya tiene dos opciones funcionando y una función 
+de apoyo pedirNumero(mensaje, min, max), que devuelve un número válido o null si el usuario cancela. No modifiques 
+pedirNumero ni las opciones 1 y 2. Añade la opción 3, «Análisis de dígitos»: 
+a) 
+b) 
+c) 
+Escribe la función sumarDigitos(numero), que recibe un entero positivo y devuelve la suma de sus dígitos, con 
+un bucle while que use % 10 para obtener el último dígito y Math.trunc(numero / 10) para descartarlo (patrón 
+acumulador). No conviertas el número a texto en esta función. Documéntala. Ejemplo: sumarDigitos(2024) 
+→ 8. 
+Escribe la función opcionDigitos(): pide un entero positivo con pedirNumero (si devuelve null, muestra 
+«Operación cancelada.» y vuelve al menú), y muestra en una sola línea cuántos dígitos tiene, cuánto suman 
+(usando sumarDigitos) y si la suma es par o impar (con un ternario). Ejemplo: 2024: 4 dígito(s); suman 8 (par). 
+Conecta la opción al menú: añade la línea 3. Análisis de dígitos al texto del menú y el case 3 correspondiente 
+en el switch, sin romper el funcionamiento de las demás opciones ni de «0. Salir». 
+Comprobación: 2024 → 4 dígitos, suma 8, par · 7 → 1 dígito, suma 7, impar · 999 → 3 dígitos, suma 27, impar · Cancelar 
+→ «Operación cancelada.» y vuelve el menú.*/

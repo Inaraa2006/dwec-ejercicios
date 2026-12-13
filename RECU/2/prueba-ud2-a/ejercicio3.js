@@ -75,3 +75,14 @@ console.log(coste === null ? 'Datos no válidos' : `Coste del envío: ${coste.to
    31     | canarias    | null     |
    abc    | canarias    | null     |
    --------------------------------------------------------------------- */
+
+   /*• Validación (cláusula de guarda): pesoKg debe ser un número mayor que 0 y menor o igual que 30; zona debe 
+ser 'canarias', 'peninsula' o 'europa', en cualquier combinación de mayúsculas y con espacios alrededor 
+(normalízala con trim() y toLowerCase()). Si algo no es válido, la función devuelve null y no muestra nada por 
+consola. 
+• Tarifa base por peso (if…else if): hasta 1 kg → 3,50 €; hasta 5 kg → 6,00 €; más de 5 kg → 6,00 € más 0,80 € 
+por cada kilo por encima de 5 (admite decimales: 7,5 kg son 2,5 kg adicionales). 
+• Multiplicador por zona (switch): canarias × 1 · peninsula × 1,5 · europa × 2,5. 
+• Devuelve el coste como número (sin redondear). Documenta la función. 
+Programa: pide el peso y la zona con prompt, llama a la función y muestra el resultado con un ternario: Datos no 
+válidos o Coste del envío: X € con dos decimales. Si el usuario cancela, el resultado es Datos no válidos.*/
