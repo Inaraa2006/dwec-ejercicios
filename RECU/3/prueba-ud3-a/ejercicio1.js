@@ -49,7 +49,9 @@ const fechaViaje = /* ② */ new Date(anio, mes, dia); // fecha LOCAL construida
 
 const salida = document.getElementById('salida');
 
-if ( /* ③ */ Number.isNaN(precio) || precio <= 0 || Number.isNaN(fechaViaje.getTime()) || fechaViaje.getMonth() !== mes || fechaViaje.getDate() !== dia ) {
+if ( /* ③ */ Number.isNaN(precio) || precio <= 0 || 
+Number.isNaN(fechaViaje.getTime()) || fechaViaje.getMonth() !== mes || 
+fechaViaje.getDate() !== dia ) {
   salida.textContent = 'Datos no válidos: revisa el precio y la fecha.';
 } else {
   const moneda = /* ④ */ new Intl.NumberFormat(IDIOMA, { style: 'currency', currency: 'EUR' }); // UN formateador de euros en IDIOMA
